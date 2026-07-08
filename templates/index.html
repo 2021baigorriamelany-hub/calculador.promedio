@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de Promedio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="contenedor">
+    <h1>Calculadora de Promedio</h1>
+
+    <form method="POST">
+        <label>Ingrese las notas separadas por comas:</label>
+
+        <input type="text" name="notas" placeholder="8, 7, 10, 6" required>
+
+        <button type="submit">Calcular</button>
+    </form>
+
+    {% if promedio is not none %}
+        <div class="resultado">
+            <h2>Resultado</h2>
+            <p><strong>Promedio:</strong> {{ promedio|round(2) }}</p>
+            <p><strong>Estado:</strong> {{ estado }}</p>
+
+            {% if mensaje %}
+                <p class="perfecta">{{ mensaje }}</p>
+            {% endif %}
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
